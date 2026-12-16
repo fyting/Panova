@@ -1,9 +1,8 @@
 # Panova 1.0: A Foundation Model for Panoramic Image Generation
 
 [![Weights](https://img.shields.io/badge/Weights-Hugging%20Face-yellow)](https://huggingface.co/buaadwxl/Panova)
-[![Base](https://img.shields.io/badge/Base-FLUX.2%20Klein%209B-blue)](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B)
 
-![teaser](assets/teaser.jpg)
+![teaser](assets/teaser.png)
 
 **Panova 1.0 is a foundation model for 360° panoramic image generation.** Its data pipeline curates one million high-quality, captioned ERP panoramas from 12.2 million candidates. Built on FLUX.2-klein-base-9B, Panova combines ERP-aware geometric adaptation, Sphere-aware Detail LoRA, and step- and region-aware on-policy distillation (SR-OPD), and is evaluated on Panobench. The Panova framework further supports 8-step panoramic generation, panorama inpainting and outpainting, and high-resolution detail enhancement. The figure also sketches potential downstream applications in spatial intelligence.
 
