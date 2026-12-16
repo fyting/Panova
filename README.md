@@ -2,6 +2,7 @@
 
 [![Weights](https://img.shields.io/badge/Weights-Hugging%20Face-yellow)](https://huggingface.co/buaadwxl/Panova)
 [![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b)](https://github.com/fyting/Panova)
+[![Project Page](https://img.shields.io/badge/Project-Page-287F62)](https://fyting.github.io/Panova-1.0/)
 
 ![teaser](assets/teaser.png)
 
