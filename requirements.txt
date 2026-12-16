@@ -1,0 +1,29 @@
+# Panova inference dependencies (tested with Python 3.10).
+#
+# Critical: Flux2KleinPipeline is required. Official PyPI diffusers may lag;
+# install a build that exposes `from diffusers import Flux2KleinPipeline`
+# (we validated against diffusers 0.41.0.dev0). Prefer:
+#   pip install "git+https://github.com/huggingface/diffusers.git"
+# or pin a commit that includes FLUX.2 Klein.
+#
+# Install PyTorch for your CUDA stack FIRST, then the rest. Example (CUDA 11.8):
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu118
+#   pip install -r requirements.txt
+
+# --- deep learning stack (versions match our validated env; loosen if needed) ---
+torch>=2.1.0
+diffusers>=0.37.0
+transformers>=4.45.0
+accelerate>=0.33.0
+peft>=0.12.0
+safetensors>=0.4.0
+huggingface_hub>=0.24.0
+tokenizers>=0.20.0
+
+# --- numerics / IO ---
+numpy>=1.24.0,<3
+Pillow>=10.0.0
+PyYAML>=6.0
+einops>=0.7.0
+sentencepiece>=0.2.0
+protobuf>=4.0.0

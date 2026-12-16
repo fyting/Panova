@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+outputs/
+*.png.tmp
+*.tmp.npy
+
+# Large / local weight files (download from HF for public use)
+weights/**/*.safetensors
+weights/**/*.pt
+weights/**/*.bin
+weights/**/erp_adapter_metadata.json
+weights/flux2_klein_9b
+weights/flux2_klein_9b/**
+!weights/**/README.md
+!weights/**/.gitkeep
+
+# secrets / local upload staging
+hf_key.env
+*.env
+_hf_upload_stage/
+_hf_verify_dl/

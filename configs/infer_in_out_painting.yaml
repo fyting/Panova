@@ -1,0 +1,34 @@
+# In-out painting on Panova-style LoRA+ERP (50 steps, CFG 4)
+model:
+  pretrained_model_name_or_path: black-forest-labs/FLUX.2-klein-base-9B
+  text_encoder_out_layers: [9, 18, 27]
+  max_sequence_length: 256
+
+lora:
+  rank: 64
+  alpha: 64
+
+erp_lora:
+  detail_rank: 16
+  alpha: 16
+  dropout: 0.05
+  tau: 0.08
+
+crope:
+  enabled: true
+  k: null
+  width_axis: 2
+
+circular_latent:
+  enabled: true
+  fraction: 8
+
+infer:
+  checkpoint: weights/in_out_painting
+  width: 4096
+  height: 2048
+  num_inference_steps: 50
+  guidance_scale: 4.0
+  fill: [128, 128, 128]
+  # Fixed 2K Klein mu source tokens (matches training / eval convention)
+  mu_source_tokens: 8192

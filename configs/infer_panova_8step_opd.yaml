@@ -1,0 +1,36 @@
+# Panova-8step-opd T2I — OPD distill on frozen Panova (8 steps, CFG 1)
+model:
+  pretrained_model_name_or_path: black-forest-labs/FLUX.2-klein-base-9B
+  text_encoder_out_layers: [9, 18, 27]
+  max_sequence_length: 256
+
+lora:
+  rank: 64
+  alpha: 64
+
+erp_lora:
+  detail_rank: 16
+  alpha: 16
+  dropout: 0.05
+  tau: 0.08
+
+distill_lora:
+  rank: 32
+  alpha: 32
+
+crope:
+  enabled: true
+  k: null
+  width_axis: 2
+
+circular_latent:
+  enabled: true
+
+infer:
+  panova_checkpoint: weights/panova
+  distill_lora: weights/panova_8step_opd/distill_lora.safetensors
+  skip_distill: false
+  width: 4096
+  height: 2048
+  num_inference_steps: 8
+  guidance_scale: 1.0

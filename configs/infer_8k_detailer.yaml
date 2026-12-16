@@ -1,0 +1,17 @@
+detailer:
+  checkpoint: weights/detailer/detailer.pt
+  weights: ema
+  hff: 0.7
+  guidance: 1.0
+  latent_pad: 16
+  seed: 0
+
+decode:
+  strip_height: 256
+  strip_overlap: 128
+  circular_fraction: 8
+  dtype: bf16
+
+model:
+  # Prefer PANOVA_FLUX_PATH or weights/flux2_klein_9b
+  pretrained_model_name_or_path: black-forest-labs/FLUX.2-klein-base-9B
