@@ -1,6 +1,7 @@
 # Panova 1.0: A Foundation Model for Panoramic Image Generation
 
 [![Weights](https://img.shields.io/badge/Weights-Hugging%20Face-yellow)](https://huggingface.co/buaadwxl/Panova)
+[![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b)](https://github.com/fyting/Panova)
 
 ![teaser](assets/teaser.png)
 
