@@ -199,4 +199,4 @@ General Scene covers indoor, natural outdoor, man-made outdoor, and semi-open sc
 }
 ```
 
-欢迎 Star ⭐
+Stars are welcome ⭐
