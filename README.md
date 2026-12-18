@@ -116,7 +116,7 @@ Each line of the JSONL is one job:
 
 Start with the **visual style and main scene**, then describe what you would see as you turn around. Follow a continuous feature through the scene, such as a lawn connecting several dining decks. Add concrete details about light and texture, such as parasols casting sharp shadows across the grass.
 
-See the [prompt guide with five panoramas](examples/README.md) or try the [prompts and seeds](examples/prompt_guide.jsonl) with either command above using `--jobs examples/prompt_guide.jsonl`.
+See the [prompt guide](examples/README.md) or try the [prompts and seeds](examples/prompt_guide.jsonl) with either command above using `--jobs examples/prompt_guide.jsonl`.
 
 ## 🎨 Inpainting & Outpainting
 
