@@ -183,3 +183,20 @@ General Scene covers indoor, natural outdoor, man-made outdoor, and semi-open sc
 * [diffusers](https://github.com/huggingface/diffusers)
 * [FLUX.2 Klein](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B)
 * Steppe-Flux.2, for the Detailer architecture
+
+## 📖 Citation
+
+```bibtex
+@misc{wang2026panova10foundationmodel,
+  title         = {Panova 1.0: A Foundation Model for Panoramic Image Generation},
+  author        = {Xinliang Wang and Yifeng Shi and Mingwei Xing and
+                   Weiwei Tan and Zhenjia Li and Jinrang Jia},
+  year          = {2026},
+  eprint        = {2612.26631},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.26631}
+}
+```
+
+欢迎 Star ⭐
