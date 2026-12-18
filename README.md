@@ -112,6 +112,12 @@ Each line of the JSONL is one job:
 | Panova | `scripts/infer_panova.sh` | 50 steps, CFG 4 | `weights/panova/` |
 | Panova 8-step | `scripts/infer_panova_8step_opd.sh` | 8 steps, CFG 1 | `weights/panova/` + `weights/panova_8step_opd/` |
 
+### Writing panorama prompts
+
+Start with the **visual style and main scene**, then describe what you would see as you turn around. Follow a continuous feature through the scene, such as a lawn connecting several dining decks. Add concrete details about light and texture, such as parasols casting sharp shadows across the grass.
+
+See the [prompt guide with five panoramas](examples/README.md) or try the [prompts and seeds](examples/prompt_guide.jsonl) with either command above using `--jobs examples/prompt_guide.jsonl`.
+
 ## 🎨 Inpainting & Outpainting
 
 Editing uses a cube-face mask on the condition ERP. `face` is one of `front`, `right`, `back`, `left`. An optional `mask` image overrides that face; for inpainting, white is the region to regenerate.
