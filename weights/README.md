@@ -13,7 +13,7 @@ Published as [buaadwxl/Panova](https://huggingface.co/buaadwxl/Panova):
 
 ```bash
 huggingface-cli download buaadwxl/Panova --local-dir weights \
-  --include "panova/*" "panova_8step_opd/*" "in_out_painting/*" "detailer/*"
+  --include "config.json" "panova/*" "panova_8step_opd/*" "in_out_painting/*" "detailer/*"
 # mirror: HF_ENDPOINT=https://hf-mirror.com huggingface-cli download ...
 ```
 
@@ -21,6 +21,7 @@ Expected layout after download:
 
 ```text
 weights/
+  config.json
   panova/
     pytorch_lora_weights.safetensors
     erp_detail.safetensors

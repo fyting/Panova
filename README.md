@@ -67,7 +67,7 @@ huggingface-cli download black-forest-labs/FLUX.2-klein-base-9B \
 
 ```bash
 huggingface-cli download buaadwxl/Panova --local-dir weights \
-  --include "panova/*" "panova_8step_opd/*" "in_out_painting/*" "detailer/*"
+  --include "config.json" "panova/*" "panova_8step_opd/*" "in_out_painting/*" "detailer/*"
 ```
 
 If `huggingface.co` is unreachable, prefix the command with `HF_ENDPOINT=https://hf-mirror.com`.
