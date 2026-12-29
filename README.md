@@ -4,9 +4,13 @@
 [![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b)](https://arxiv.org/abs/2612.26631)
 [![Project Page](https://img.shields.io/badge/Project-Page-287F62)](https://fyting.github.io/Panova-1.0/)
 
-![teaser](assets/teaser.png)
+<p align="center">
+  <a href="https://fyting.github.io/Panova-1.0/">
+    <img src="assets/panova-launch-teaser.webp" width="100%" alt="Panova 1.0 launch preview — explore 360° panoramas on the project page">
+  </a>
+</p>
 
-**Panova 1.0 is a foundation model for 360° panoramic image generation.** Its data pipeline curates one million high-quality, captioned ERP panoramas from 12.2 million candidates. Built on FLUX.2-klein-base-9B, Panova combines ERP-aware geometric adaptation, Sphere-aware Detail LoRA, and step- and region-aware on-policy distillation (SR-OPD), and is evaluated on Panobench. The Panova framework further supports 8-step panoramic generation, panorama inpainting and outpainting, and high-resolution detail enhancement. The figure also sketches potential downstream applications in spatial intelligence.
+**Panova 1.0 is a foundation model for 360° panoramic image generation.** Its data pipeline curates one million high-quality, captioned ERP panoramas from 12.2 million candidates. Built on FLUX.2-klein-base-9B, Panova combines ERP-aware geometric adaptation, Sphere-aware Detail LoRA, and step- and region-aware on-policy distillation (SR-OPD), and is evaluated on Panobench. The Panova framework further supports 8-step panoramic generation, panorama inpainting and outpainting, and high-resolution detail enhancement.
 
 This repository releases inference and the Panobench prompt sets. Training code and the full Panobench evaluation pipeline are not included yet.
 
@@ -16,6 +20,8 @@ This repository releases inference and the Panobench prompt sets. Training code 
 - **Sphere-aware Detail LoRA and SR-OPD.** Detail transfer that keeps the panorama consistent on the sphere. SR-OPD also provides 8-step sampling.
 - **Panorama inpainting and outpainting.** Cube-face edits on a condition ERP.
 - **High-resolution detail enhancement.** A one-step residual Detailer (Steppe-Flux.2) that predicts the high-resolution residual missing from an upsampled latent.
+
+![Panova 1.0 overview and applications in spatial intelligence](assets/teaser.png)
 
 ## ⏩ Updates
 
