@@ -25,8 +25,8 @@ This repository releases inference and the Panobench prompt sets. Training code 
 
 ## ⏩ Updates
 
-- [x] Pretrained weights for 1k, 2k, and 4k on [Hugging Face](https://huggingface.co/buaadwxl/Panova).
-- [ ] Native 8k weights.
+- [x] Pretrained weights for 4K, 2K, and 1K on [Hugging Face](https://huggingface.co/buaadwxl/Panova).
+- [ ] Native 8K weights.
 - [x] Text-to-panorama inference.
 - [x] 8-step panoramic generation.
 - [x] Panorama inpainting and outpainting.
@@ -87,23 +87,43 @@ If `huggingface.co` is unreachable, prefix the command with `HF_ENDPOINT=https:/
 
 ## 📒 Inference
 
-Released weights support 1k, 2k, and 4k. Native 8k weights are coming soon. Panova 4k text-to-panorama peaks at about **47GB** VRAM.
+**We recommend 4K (4096 × 2048)** for text-to-panorama generation. Both the 50-step and 8-step models default to 4K. If GPU memory is limited, use **2K (2048 × 1024)**.
 
-| Preset | Size |
-|--------|------|
-| `1k` | 1024×512 |
-| `2k` | 2048×1024 |
-| `4k` | 4096×2048 |
+| Preset | Panorama size | Use |
+|--------|---------------|-----|
+| `4k` | 4096 × 2048 | Recommended default · about 47 GB peak allocated VRAM for 50-step generation |
+| `2k` | 2048 × 1024 | Lower VRAM usage |
+| `1k` | 1024 × 512 | Quick previews |
+
+### 4K inference (recommended)
+
+For comparisons with the [main Panobench results](https://arxiv.org/html/2612.26631v1#S7.SS1), use the first command (4K, 50 Euler steps, CFG 4.0).
 
 ```bash
 # 50-step text-to-panorama
 CUDA_VISIBLE_DEVICES=0 bash scripts/infer_panova.sh \
-  --jobs examples/prompts_t2i.jsonl --out outputs/panova --resolution 2k
+  --jobs examples/prompts_t2i.jsonl --out outputs/panova --resolution 4k
 
-# 8-step
+# 8-step text-to-panorama
 CUDA_VISIBLE_DEVICES=0 bash scripts/infer_panova_8step_opd.sh \
-  --jobs examples/prompts_t2i.jsonl --out outputs/panova_8step_opd --resolution 2k
+  --jobs examples/prompts_t2i.jsonl --out outputs/panova_8step_opd --resolution 4k
 ```
+
+### 2K inference (lower VRAM)
+
+Use the same weights with `--resolution 2k`. The commands below save results separately from the 4K outputs.
+
+```bash
+# 50-step text-to-panorama
+CUDA_VISIBLE_DEVICES=0 bash scripts/infer_panova.sh \
+  --jobs examples/prompts_t2i.jsonl --out outputs/panova_2k --resolution 2k
+
+# 8-step text-to-panorama
+CUDA_VISIBLE_DEVICES=0 bash scripts/infer_panova_8step_opd.sh \
+  --jobs examples/prompts_t2i.jsonl --out outputs/panova_8step_opd_2k --resolution 2k
+```
+
+### Input format and options
 
 Each line of the JSONL is one job:
 
@@ -122,18 +142,20 @@ Each line of the JSONL is one job:
 
 Start with the **visual style and main scene**, then describe what you would see as you turn around. Follow a continuous feature through the scene, such as a lawn connecting several dining decks. Add concrete details about light and texture, such as parasols casting sharp shadows across the grass.
 
-See the [prompt guide](examples/README.md) or try the [prompts and seeds](examples/prompt_guide.jsonl) with either command above using `--jobs examples/prompt_guide.jsonl`.
+See the [prompt guide](examples/README.md) or try the [prompts and seeds](examples/prompt_guide.jsonl) with any of the commands above using `--jobs examples/prompt_guide.jsonl`.
 
 ## 🎨 Inpainting & Outpainting
+
+Editing also defaults to **4K**. For lower VRAM usage, replace `--resolution 4k` with `--resolution 2k` in either command below.
 
 Editing uses a cube-face mask on the condition ERP. `face` is one of `front`, `right`, `back`, `left`. An optional `mask` image overrides that face; for inpainting, white is the region to regenerate.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 bash scripts/infer_in_out_painting.sh \
-  --jobs examples/edit_inpaint_front.jsonl --out outputs/inpaint --resolution 2k
+  --jobs examples/edit_inpaint_front.jsonl --out outputs/inpaint --resolution 4k
 
 CUDA_VISIBLE_DEVICES=0 bash scripts/infer_in_out_painting.sh \
-  --jobs examples/edit_outpaint_front.jsonl --out outputs/outpaint --resolution 2k
+  --jobs examples/edit_outpaint_front.jsonl --out outputs/outpaint --resolution 4k
 ```
 
 ```json
