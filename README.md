@@ -12,7 +12,7 @@
 
 **Panova 1.0 is a foundation model for 360° panoramic image generation.** Its data pipeline curates one million high-quality, captioned ERP panoramas from 12.2 million candidates. Built on FLUX.2-klein-base-9B, Panova combines ERP-aware geometric adaptation, Sphere-aware Detail LoRA, and step- and region-aware on-policy distillation (SR-OPD), and is evaluated on Panobench. The Panova framework further supports 8-step panoramic generation, panorama inpainting and outpainting, and high-resolution detail enhancement.
 
-This repository releases inference and the Panobench prompt sets. Training code and the full Panobench evaluation pipeline are not included yet.
+This repository includes Panova inference and [Panobench](panobench/README.md), with six prompt sets, the evaluation code and the fine-grained QA bank. Training code is not included.
 
 ## 🌟 Features
 
@@ -32,7 +32,7 @@ This repository releases inference and the Panobench prompt sets. Training code 
 - [x] Panorama inpainting and outpainting.
 - [x] High-resolution detail enhancement.
 - [x] Panobench prompt sets.
-- [ ] Panobench evaluation pipeline.
+- [x] [Panobench evaluation pipeline](panobench/README.md).
 - [ ] Training code.
 
 ## 🔨 Installation
@@ -197,7 +197,17 @@ CUDA_VISIBLE_DEVICES=0 bash scripts/infer_panova_8k.sh
 
 Weights live at `weights/detailer/detailer.pt`.
 
-## 📊 Panobench prompts
+## 📊 Panobench
+
+[Evaluation guide](panobench/README.md) · [Model setup](panobench/RUNTIMES.md) · [Prompt sets](panobench/prompts)
+
+Panobench covers eight evaluation dimensions, from global image–text alignment to cross-seed diversity. Generate the full list of 5,213 jobs or start with one prompt per set.
+
+```bash
+python -m pip install ./panobench
+panobench jobs --out outputs/jobs.jsonl
+panobench jobs --task seam --limit 1 --out outputs/smoke.jsonl
+```
 
 The six prompt sets used by Panobench are in [`panobench/prompts/`](panobench/prompts). Each line is one prompt, `{"caption": "..."}`. There are 2,261 prompts in total. The same prompt uses the same random seeds for every model: 42, 123, 2024, and 3407 when four images are generated. Target-style evaluation, real-world distribution comparison, and fine-grained QA use seed 42.
 
@@ -210,13 +220,11 @@ The six prompt sets used by Panobench are in [`panobench/prompts/`](panobench/pr
 | Real-world Reference | `real_world_reference.jsonl` | 1,092 | 1 |
 | Fine-grained QA | `fine_grained_qa.jsonl` | 185 | 1 |
 
-General Scene covers indoor, natural outdoor, man-made outdoor, and semi-open scenes. Style specifies photographic, rendering, and artistic styles. Dedicated Quality and Aesthetics is rewritten toward natural documentary photography. Short keeps the scene and drops most object-attribute and layout constraints. Each Real-world Reference prompt matches one Matterport3D test panorama. Fine-grained QA contains the 185 generation prompts; the questions and the rest of the evaluation pipeline are not in this release.
-
 ## 🤝 Acknowledgement
 
 * [diffusers](https://github.com/huggingface/diffusers)
 * [FLUX.2 Klein](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B)
-* Steppe-Flux.2, for the Detailer architecture
+* [Steppe-Flux.2](https://huggingface.co/TensorForger/Steppe-Flux.2)
 
 ## 📖 Citation
 

@@ -1,0 +1,20 @@
+{
+  "data/a2_mcq.txt": "13576bdb19bee77008662b75bb2fc8d9d6881b2504c9cf48af728ad09549943d",
+  "data/a3_mcq.txt": "a4390c640f0a0589ff0a77420e2ee515615cdfc112c67d9e953a3e801fa5dee1",
+  "data/a4_mcq.txt": "8fd64504d09e10c67dbdf9f30ba7cc77c92e7eb1d4cd03acd2f23c79124beaad",
+  "data/alignment_4k.json": "99518fc3421db7bca433ef04d3b062973efb3af2fdf01a2dc5a76fc24f6ecc9e",
+  "data/alignment_batches.json": "6c2e1076a34cdf293510ed46963f39a843977d0d0a35fe87787959a92d8c1b02",
+  "data/bootstrap_order.json": "ab4a0e696c5d31a275daf9870747b7850191b0990531f0b4fc0d62f9286c26c2",
+  "data/kernels.json": "a65a972d9b0f17a2643485385dee6f21ea12e599dcaa0c969dd9d221e5cf967e",
+  "data/matterport3d.txt": "9ff6c301a645e1ada1702505dc4b7425e98fc6f5f0818eae232cfeaf385a926e",
+  "data/models.json": "7b666fa7469a015f106bbe851b183dc46a1fcc8fe01d12ec5e21be38d08eda9f",
+  "data/questions.jsonl": "9e93f4bf8d613fbda847a96471c395e7eed1f9bdd5d514cd9e9a05b88bfe9043",
+  "data/random20.json": "5746e242d1093c086545d5baf962e65b855b90e334c9255c460689508e65aca1",
+  "data/styles.json": "4b7ef062a6549e38aee46fe927de8ebf6d109ca26642aab4c964804462261988",
+  "prompts/dedicated_quality_aesthetics.jsonl": "82090172d2c3a6f7210254f5771fa59c52f58eae48ee3bff5cf4e1a2f73f50d0",
+  "prompts/fine_grained_qa.jsonl": "e6216b9e6b68dcf2fead96abfc51fea2e8e13633ad5e5d27af5156b9cc9a353f",
+  "prompts/general_scene.jsonl": "560439490043c5c0a4ad9cf2c064fdd3397ac6c286023863db483e17ed210509",
+  "prompts/real_world_reference.jsonl": "fbaf2ffdca130badb5b50e2ab3b017d5cc1e4fe4fd252b3072b818ac5baa4df3",
+  "prompts/short.jsonl": "324c8c701654d8f5e0ae1712cfbf612aad77b73f6cff27c5649f2824931fd3ab",
+  "prompts/style.jsonl": "2e0c88ddd45c821657cfe339def8a079c6f85838f37eccdb434efa9c7dc5c5ae"
+}
